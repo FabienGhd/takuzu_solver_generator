@@ -1,0 +1,1 @@
+When executing "make all" in this directory to get the Latex report, you have to enter "report.log" and then press ENTER twice.

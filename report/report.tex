@@ -1,0 +1,363 @@
+%%%%%%% This was created by Fabien Guihard %%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 2023 - Rennes %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a4paper, twoside]{article}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\usepackage{geometry}
+\usepackage{xcolor}
+\geometry{a4paper,total={170mm,250mm},left=20mm, top=20mm,}
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{optidef}
+\usepackage[normalem]{ulem}
+\useunder{\uline}{\ul}{}
+\usepackage{datetime}
+\newdateformat{monthyeardate}{%
+  \monthname[\THEMONTH], \THEYEAR}
+\date{\monthyeardate\today}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%  My info here    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\author{Fabien Guihard}
+\def\snum{20206397}
+\def\coursecode{LLP}
+\def\coursetitle{Low Level Programming}
+\def\assignname{University of Rennes}
+
+\title{Takuzu Solver and Generator}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\input{title/title.tex}
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Takuzu is a binary puzzle game that offers a unique blend of logic and deduction. Also known as Binairo, the game is played on a square grid, where the goal is to fill in each cell with either a '0' or '1' based on specific rules. The challenge lies in ensuring that each row and column contains an equal number of '0's and '1's, with no more than two consecutive identical digits. Additionally, no two rows or columns can be identical.\\
+\newline
+Starting with a partially filled grid, players must strategically deduce the correct placement of '0's and '1's to satisfy these rules. Takuzu provides a delightful mental exercise, requiring players to analyze patterns, anticipate consequences of their choices, and employ logical reasoning to complete the grid.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/takuzu-solved-explained.png}
+    \caption{Illustration of a completely solved Takuzu puzzle.}
+    \label{test}
+\end{figure}
+\newline
+\noindent
+My primary goal in undertaking this project was to implement a functional and intuitive version of the Takuzu game in the command line. To achieve this, I initially focused on incorporating the basic features of Takuzu, such as parsing for input and verifying the grid, managing game constraints, and so on. Subsequently, I progressed to integrating more advanced third-party features, including the generation of random grids and the exploration of all possible solutions. We'll delve deeper into all of this at a later point.
+
+\subsection{Application Overview}
+In this section, I will outline the project specifications defined at the beginning of my work, which served as the foundation for my implementation. My project involves a command-line application coded in C, allowing users to play Takuzu. The application should enable the user to:
+
+\begin{itemize}
+\item {Load a Takuzu grid from a file or generate a new grid randomly (with at least one solution).}
+\item{Solve the grid and display either a solution or the number of solutions.}
+\item{Generate a grid and display it.}
+\item{Redirect the application's output to a file.}
+\item{Additionally, we have implemented a helper to provide users with valuable information about the various arguments and options available.}
+\end{itemize}
+\noindent
+In the design of my Takuzu application, I've implemented two distinct modes, namely the Solver mode and the Generator mode, each tailored to specific functionalities and user interactions.\\
+\newline
+If the application is in Generator mode, a grid of the specified size is generated, and information about the grid is printed. Depending on the chosen option (First or All solutions), the grid undergoes solving, and the solved grid is printed or saved to an output file.\\
+\newline
+\newpage
+\noindent
+When the application is not in Generator mode, it transitions into Solver mode. The input file is determined from the command-line argument, initiating the parsing process to populate the Takuzu grid. Subsequently, the grid information is printed, and the solving algorithm is applied. The resulting solution is then either printed to the console or saved to an output file, based on user specifications.\\
+\noindent
+\newline
+Choosing the C programming language for this application made perfect sense for me, letting alone the fact that it is a language I know quite well. In fact, its robustness, efficiency, and low-level control, align with the demands of developing a command-line application like Takuzu. The direct memory manipulation capabilities and precise control over hardware resources that C offers make it particularly well-suited for tasks requiring optimization and performance.\newline \\
+I also believe that the transparency of C also enhances the clarity of the code, contributing to a more manageable and comprehensible implementation in the end. Overall, C emerged as the ideal choice for me to craft a streamlined and efficient solution for the Takuzu puzzle, ensuring a balance between performance and clarity in the codebase.\\
+\noindent
+\newline
+I have implemented a \textbf{Makefile} to streamline the compilation process and ensure organized and efficient project management. This Makefile specifies compiler options, source files, header files, and other build-related details, enhancing the maintainability and scalability of the project.\\
+\noindent
+\newline
+The Makefile includes rules for building the Takuzu program, cleaning object files, and displaying usage information. By executing \textbf{make all}, users can conveniently compile the entire project. The make clean command facilitates the removal of object files and the Takuzu binary, ensuring a clean and clutter-free project directory.\\
+\noindent
+\newline
+This Makefile simplifies the build process and promotes consistency, allowing for easy adaptation to future updates or expansions of the Takuzu project. Additionally, the use of phony targets mitigates potential conflicts with files of the same name, contributing to the overall reliability and robustness of the build system.
+
+
+\section{User Interface}
+
+Envisioning a command-line-based game, I prioritized simplicity and user-friendliness. Recognizing the potential challenges of command-line interfaces, I aimed for a straightforward design that would enhance accessibility for players. The objective was to create an intuitive and efficient means for users to interact with the game, ensuring a seamless experience.\\
+\noindent
+A key element of the user interface is the incorporation of command-line options through the getopt\_long function. This feature enables users to customize their interactions with the Takuzu application by choosing from a variety of options. From facilitating grid generation to specifying output files and toggling verbose or help modes, the command-line options enhance flexibility and provide users with a tailored experience.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=350pt]{title/help_user.png}
+    \caption{Illustration of a user asking for help.}
+    \label{test}
+\end{figure}
+\noindent
+
+I employed a switch-case construct to handle each parsed option appropriately.
+\begin{itemize}
+\item{--help or -h: Sets the help flag, leading to the display of usage information.}
+\item{--verbose o -v: Enables verbose mode, providing additional information to the user.}
+\item{--output or -o: Specifies the output file name.}
+\item{--all or -a: Initiates a search for all possible solutions.}
+\item{--unique or -u: Enables the generation of a grid with a unique solution.}
+\item{--generate or -g: Manages grid generation, allowing users to specify the size}
+\end{itemize}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/user_grid8.png}
+    \caption{Illustration of a user generating a grid of size 8.}
+    \label{test}
+\end{figure}
+\noindent
+Following the parsing of options, I print informative messages based on the user's choices. For example, it informs the user about the activation of verbose mode, the search for all possible solutions, or the generation of a grid with a unique solution.\\
+\newline
+\noindent
+I've also carefully selected three distinct colors to enhance user experience and provide clear visual cues.  For this purpose, I employed ANSI Colors, drawing inspiration from a comprehensive GitHub repository that outlines the full spectrum of available colors. You can explore the color palette here:\newline
+\url{https://gist.github.com/RabaDabaDoba/145049536f815903c79944599c6f952a}
+
+
+\begin{itemize}
+\item{\textcolor{teal}{Green}: This color signifies success! When the Takuzu grid is successfully solved, users will be greeted with a delightful green hue, celebrating their achievement.}
+\item{\textcolor{orange}{Orange}: Pay attention to key information highlighted in vibrant orange. Whether it's important messages, hints, or critical updates, the orange color ensures that essential details stand out for user convenience.}
+\item{\textcolor{lightgray}{White}: The backbone of our interface, the classic white color ensures a clean and crisp display of Takuzu grids. The neutrality of white allows users to focus on the puzzle-solving experience without unnecessary distractions.}
+\end{itemize}
+
+
+\section{Grid Parser}
+
+The \textbf{file\_parser} function serves as a critical component in the application, responsible for parsing the contents of an input grid file and populating the provided grid structure accordingly. My parser is able to read a grid of size 4 to 64 with only one scan of the file and is very robust.\\
+\noindent
+\newline
+The initial step involves attempting to open the specified input file using the fopen function. If the file opening operation fails, an error message is displayed, and the program exits with a failure status.\\
+\noindent
+\newline
+Local variables, namely row and column, are employed to keep track of the current position within the grid. Simultaneously, a temporary buffer called tmpLineBuf is utilized to temporarily store a line from the input file. The function dynamically determines the size of the grid by identifying newline characters while reading from the file. Upon encountering the first newline, the grid size is set based on the number of columns read thus far.\\
+\noindent
+\newline
+Character processing follows, with the function discerning characters ('0', '1', '\_') that represent Takuzu grid entries. To prevent \textbf{overflow}, the function ensures that the row and column indices remain within expected bounds. During the first row, characters are stored in the temporary buffer (tmpLineBuf), and in subsequent rows, they are directly placed in the grid.\\
+\noindent
+\newline
+\textbf{Whitespace} and \textbf{tab characters} are disregarded, and comments denoted by '\#' are skipped, ensuring that the parser moves to the next line without processing comments. In cases of invalid characters, the function issues an error message, and the program exits with a failure status. Additional \textbf{error checks} are implemented to handle situations where the grid size is undetermined, rows are missing, or the last row has an incorrect number of columns.\\
+\noindent
+\newline
+Upon a successful parsing process, the function prints a message indicating the successful parsing of the grid. The parsed grid is then printed using the grid\_print function. Finally, the input file is closed using fclose. This comprehensive function ensures robust parsing of Takuzu grid files, offering detailed error messages for improved reliability and user feedback.\\
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=150pt]{title/grid_parser.png}
+    \caption{Illustration of a grid that needs to be parsed.}
+    \label{test}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/grid_success_parsed.png}
+    \caption{Illustration of that same grid parsed in the application.}
+    \label{test}
+\end{figure}
+
+\section{Grid Management}
+The objective here was to develop utility functions that would help me in grid solving. This step plays a pivotal role in ensuring the integrity and validity of a Takuzu grid. Each function that I am going to present focuses on specific aspects of the grid, implementing checks to adhere to the game's rules and constraints.
+\begin{itemize}
+\item{\textbf{is\_consistent()}: This function verifies the overall consistency of the Takuzu grid. It ensures that no two identical rows or columns exist and that no more than two consecutive '0's or '1's appear in rows or columns. The nested loops traverse the grid, comparing rows and columns for identical sequences and consecutive '0's or '1's. If any inconsistency is detected, the function returns false, signifying that the grid is not consistent.}
+\item{\textbf{is\_equal\_zeros\_and\_ones()}: This function focuses on validating that each row and each column of the Takuzu grid contains an equal number of '0's and '1's. It employs nested loops to count occurrences of '0's and '1's in both rows and columns, ensuring the counts match. If any row or column contains an unequal number of '0's and '1's, the function returns false.}
+\item{\textbf{is\_valid()}: The is\_valid function acts as a comprehensive validator for a Takuzu grid. It incorporates the checks performed by is\_consistent and is\_equal\_zeros\_and\_ones to ensure the grid meets all constraints. Specifically, it verifies that there are no empty cells ('\_'), the grid is consistent, and each row and each column contains an equal number of '0's and '1's. If any of these conditions are violated, the function returns false, indicating that the grid is not valid.}
+\end{itemize}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/grid_inconsistent.png}
+    \caption{Illustration of a provided grid that is not consistent, thus not solved.}
+    \label{test}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/grid4consistent.png}
+    \caption{Illustration of a provided grid that adheres to the constraints of Takuzu, thus successfully solved.}
+    \label{test}
+\end{figure}
+
+\newpage
+\section{Heuristics}
+In the context of algorithms and problem-solving, heuristics are used to guide the search for a solution, especially in complex or combinatorial problems where an exhaustive search is not feasible. In your specific case, the heuristics are applied to improve the state of a Takuzu grid, introducing strategic changes to move toward a solution. They serve to enhance the efficiency of the solving process and make progress when the exact solution might be hard to find within a reasonable timeframe. Heuristics are applied in an incremental manner. Returning a boolean value allows me to assess the impact of each heuristic application step by step. If a heuristic makes changes, it implies progress.\\
+\newline
+\noindent
+My very first heuristic is the \textbf{fill\_opposite\_neighbors}. This heuristic aims to enhance the Takuzu grid by identifying pairs of consecutive identical characters and filling the cell before and after each pair with the opposite character. It operates both horizontally and vertically, scanning through rows and columns. This process is performed iteratively. \\
+\newline
+\noindent
+The time complexity of this heuristic is O(\verb|n^2|), where 'n' is the dimension of the Takuzu grid. This arises from iterating through each row and column and performing constant-time operations for each cell.\\
+\newline
+\noindent
+My second heuristic is the \textbf{fill\_half\_filled\_lines}. This heuristic targets Takuzu grids by examining each row and column to identify instances where exactly half of their cells are already filled with '0' or '1'. When such a condition is met, the heuristic fills the remaining empty cells in the row or column with the opposite value. The aim is to achieve a balanced distribution within rows and columns.\\
+\newline
+\noindent
+The time complexity of this heuristic is O(\verb|n^2|), where 'n' is the size of the Takuzu grid. The algorithm iterates through each row and column, performing constant-time operations for each cell. The constant factor is relatively low, making the heuristic efficient for typical grid sizes. The heuristic's complexity contributes to the overall efficiency of the Takuzu grid-solving algorithm by promoting a balanced distribution of '0' and '1' values.\\
+\newline
+\noindent
+My third heuristic is the \textbf{fill\_in\_between}. This heuristic enhances the Takuzu grid-solving algorithm by targeting cells with empty values where two identical values exist on opposite sides (either horizontally or vertically). The goal is to enforce the rule that no three consecutive identical values can appear in a row or column. The heuristic iterates through the grid, identifies eligible empty cells, and fills them with the opposite value of the identical neighbors on either side. The heuristic returns true if any changes were made during the process, indicating a need for further iteration. It returns false if no changes were made, signifying the completion of the operation.\\
+\newline
+\noindent
+The time complexity of this last heuristic is O(\verb|n^2|), where 'n' is the size of the Takuzu grid\\
+\newline
+\noindent
+Finally, I implemented the function \textbf{apply\_heuristics}. This function is designed to iteratively apply the series of three heuristics to a given Takuzu grid until no further changes can be made in a single iteration. \\
+\newline
+\noindent
+Given that each of my three heuristics has a complexity of O(\verb|n^2|), and I apply them in a loop until no further changes can be made, the overall complexity of apply\_heuristics can be expressed as O(k * \verb|n^2|), where 'k' is the number of iterations required until convergence.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/heuristics_solved.png}
+    \caption{Illustration of a provided grid is solvable only using my heuristics.}
+    \label{test}
+\end{figure}
+\newpage
+\section{Backtracking}
+Backtracking is a powerful algorithmic technique that enables the exploration of different paths to find a solution. The backtracking algorithm operates by making choices at each decision point, progressing incrementally through the puzzle's solution space. If a choice leads to an inconsistency or violation of the puzzle rules, the algorithm backtracks, undoing the last decision and exploring alternative paths. This process continues until a valid solution is found or all possibilities are exhausted.\\
+\newline
+\noindent
+In the context of Takuzu, backtracking can be applied when the grid becomes challenging or when the heuristics alone are insufficient to determine the next move. The algorithm would explore different combinations of '0's and '1's, keeping track of the choices made at each step. If a contradiction is encountered, such as violating the rule of no three consecutive identical values, the algorithm would backtrack to the previous state and try a different combination.\\
+\newline
+\noindent
+Integrating backtracking into the Takuzu-solving algorithm introduces a versatile and resilient mechanism capable of addressing various puzzle complexities. This ensures a thorough exploration of potential solutions. Let's delve into the distinct algorithms I employed for this purpose.\\
+\newline
+\noindent
+The \textbf{grid\_choice} function in the Takuzu solving algorithm is responsible for making strategic decisions on the next move in the game. It utilizes a combination of my heuristics and random choices to intelligently select an empty cell to fill. The function begins by seeding the random number generator to introduce randomness. The function then iterates through rows and columns, looking for opportunities to complete a line strategically. For each row and column, it calculates the count of '0's and '1's. It seeks a row or column where almost all '0's or '1's are already present, leaving only one empty cell to complete the line. If such a strategic move is found, the function chooses the next empty cell in that line and assigns the appropriate value ('0' or '1') to complete the line. It then returns true.\\
+\newline
+\noindent
+If no strategic move is found after considering rows and columns, the function resorts to a fallback option: guessing a random empty cell. It chooses a random empty cell and assigns a random value ('0' or '1') to it. The function then returns true.\\
+\newline\noindent
+This function is a crucial part of the Takuzu solving algorithm, combining heuristics and random choices to make informed decisions during the game.\\
+\newline\noindent
+The \textbf{grid\_solver\_rec} function is a recursive solver for a Takuzu grid that combines heuristics and backtracking. It attempts to find a solution for the given grid, applying heuristics to make choices and resorting to backtracking when necessary. It applies heuristics to the grid and ensures consistency. If heuristics alone are insufficient, the function resorts to backtracking. It initiates backtracking by making a choice using the grid\_choice function, applying the choice to a new grid, and recursively calling the solver for the modified grid.\\
+\newline\noindent
+The \textbf{grid\_solver} function serves as the entry point for solving a Takuzu grid based on the specified mode. It orchestrates the recursive solving process by calling the grid\_solver\_rec function and manages the solutions found. The function maintains a variable (solution\_count) to store the number of solutions found during the solving process.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/backtracking_example.png}
+    \caption{Illustration of a grid only solvable using backtracking.}
+    \label{test}
+\end{figure}
+
+\section{Grid Generation}
+I implemented a grid generation function in response to the command line option -g (or --generate). I wanted to generate a grid with the size given as a command line argument (i.e \textbf{./takuzu -g8} for a grid of size 8x8). I also added the option for the user to specify the percentage of characters ‘0’ and ‘1’. For example, with a percentage of 50\%, half of the grid is initially filled.\\
+\noindent
+\newline
+The implemented functions for this purpose collectively serve the purpose of generating a new Takuzu grid with specified characteristics. The \textbf{calculate\_percentage} function is designed to calculate the integer result of applying a given percentage to a number. It ensures that the target percentage is within the valid range [0.0, 100.0], returning the integer result of the percentage calculation or EXIT\_FAILURE in case of an error.\\
+\noindent
+\newline
+The \textbf{create\_empty\_grid} function dynamically allocates memory for a Takuzu grid of a specified size, initializing it with underscores ('\_'). It returns a pointer to the dynamically allocated empty grid. In case of memory allocation failure, the program exits with an appropriate error message.\\
+\noindent
+\newline
+The \textbf{has\_solution} function provides a straightforward check for the existence of solutions in a given Takuzu grid. It creates a copy of the input Takuzu grid using the create\_empty\_grid function and the grid\_copy function. This copy is used to prevent modifications to the original grid during the solving process. This function invokes the grid\_solver function with the copied grid. The result is stored in a boolean variable (result), indicating whether a solution was found.\\
+\newline\noindent
+The has\_solution function is a useful utility for determining whether a Takuzu grid is solvable without altering the state of the original grid. Its time complexity is influenced by the underlying solving process in the grid\_solver function.\\
+\newline
+\noindent
+The central function, \textbf{generate\_grid}, orchestrates the entire grid generation process. The algorithm starts by calculating the total number of cases in the grid and the desired number of filled cases based on the given percentage. If the calculated number of filled cases is negative, indicating an invalid percentage, the function prints an error message and returns. \\
+\newline
+\noindent
+Next, memory is allocated for the Takuzu grid using grid\_allocate, and the entire grid is initialized with underscores ('\_').
+To ensure a balanced start, the function randomly selects two distinct cells in the grid and fills them with '0' and '1', respectively. \\
+\newline\noindent
+The main part of the algorithm enters a loop where the goal is to fill the remaining empty cells to achieve the target percentage. In each iteration, a random cell is chosen, and if it is empty, a random character ('0' or '1') is generated and set in the selected cell. The function then checks if the grid has a solution using the has\_solution function.
+If a solution exists, the number of filled cases and the count of remaining empty cells are decreased. If no solution is found, the cell is reset to an underscore ('\_').
+This process continues until the desired number of filled cases is reached.\\
+\newline\noindent
+In the generation of Takuzu grids, the number of solutions is influenced by the specified percentage of filled cells. A higher percentage tends to produce grids with a unique solution, while a lower percentage increases the likelihood of generating grids with multiple solutions. This flexibility allows users to explore a range of grid complexities based on their preferences for the percentage of filled cases. My current implementation does not enforce the constraint with the -u option that the generated grids must have a unique solution. \\
+\newline\noindent
+The time complexity of the generate\_grid function depends significantly on the efficiency of the has\_solution function, which involves solving the Takuzu grid (grid\_solver function). This solver function is quite costly for grids of size 32 and above, so the overall time complexity for generating large grids is high. The time complexity is also influenced by the target percentage, as these parameters affect the number of iterations needed to fill the cells. Thus, in the worst case, where the grid size is large and the target percentage is unfavorable, the time complexity could be substantial. 
+
+\section{Code Quality and Performance}
+Throughout the semester, I have consistently demonstrated a commitment to maintaining high code quality by incorporating thorough and meaningful comments in my codebase. Each function is meticulously documented with a structured header comment that includes a brief overview of the function's purpose, details about the approach it takes, and information on its input parameters and return values. This documentation standard follows a well-defined structure that enhances readability and comprehension for anyone navigating the codebase.\\
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/comments_example.png}
+    \caption{Illustration of my standard comments for a function.}
+    \label{test}
+\end{figure}
+
+\noindent
+This disciplined approach to code documentation ensures that the logic and intent behind each function are transparent, promoting a culture of clarity and understanding within the codebase. \\
+\newline\noindent
+\newline\noindent
+In the pursuit of maintaining a high standard of code quality, I implemented a well-structured architecture that fosters clarity and ease of understanding. To facilitate a comprehensive view of the application, I organized my functions into different files, each serving a specific purpose. This modular approach allows for a quick grasp of the application's architecture, making it easier to navigate and comprehend the codebase.\\
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=150pt]{title/architecture.png}
+    \caption{Illustration of my architecture.}
+    \label{test}
+\end{figure}
+\newpage
+\noindent
+In terms of performance, while my application may not boast the absolute best execution speed among the Takuzu solutions developed by my peers or available online, I deliberately prioritized creating a clean, well-documented, thoroughly tested, and easily understandable application. \\
+\newline
+\noindent
+Emphasizing code quality and clarity has been my priority, aiming to find a harmonious balance between performance and maintainability. This approach ensures that not only the functionality but also the underlying logic of the application remains transparent and easily accessible for anyone, including my professors, who engages with the code.
+
+\section{Application Testing}
+Testing played a pivotal role at every stage of the development process, ensuring the reliability and effectiveness of my Takuzu. Recognizing the significance of robust testing, I meticulously inspected the functionality of my application with a diverse set of test cases.\\
+\newline\noindent
+I created a comprehensive set of \textbf{27 different grids}, available in my /tests directory. It served as a crucial benchmark for evaluating the solver's performance. These grids encompassed various sizes, complexities, and patterns, allowing me to validate the solver's ability to handle a wide range of Takuzu puzzles. By systematically testing with this diverse set, I gained confidence in the solver's capability to provide accurate and efficient solutions.\\
+\newline\noindent
+I also collaborated with some of my peers for the testing process. We generated grids collectively, comparing the number of solutions found to ensure consistency and accuracy. This collaborative testing approach not only validated the generator's output but also fostered a collective understanding of the application's strengths and limitations.\\
+\newline\noindent
+This iterative testing process allowed me to identify potential bottlenecks and optimize the application for improved performance across varying grid dimensions.\\
+\newline\noindent
+Furthermore, the testing procedures undertaken throughout this project presented a valuable learning experience that allowed me to develop proficiency in the use of debugging tools like \textbf{GDB} and \textbf{Valgrind}. These tools played a crucial role, especially when implementing the backtracking mechanism. Engaging with these tools hands-on provided me with valuable insights into recognizing and addressing issues related to memory management and program execution, contributing to the improvement of my overall debugging skills.
+\newline\noindent
+Essentially, I would say that testing was not just a procedural step for me but a continuous and integral aspect of the development.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=300pt]{title/testing_process.png}
+    \caption{Illustration exhibiting the comprehensive array of tests accessible for my application.}
+    \label{test}
+\end{figure}
+
+
+\section{Conclusion}
+In conclusion, the development of my Takuzu solver and generator has been a rewarding and enlightening experience for me. Through meticulous design, thoughtful implementation, and a focus on code quality, I have created a versatile tool capable of efficiently solving Takuzu grids and generating new ones with a guaranteed solution.\\
+\newline\noindent
+The solver employs a combination of heuristics and recursive backtracking, providing a robust solution-finding mechanism. The generator, in turn, leverages mathematical formulas and randomization to create diverse and solvable Takuzu grids. \\
+\newline\noindent
+I extended my learning by incorporating the use of GDB (GNU Debugger) and Valgrind, enhancing my debugging skills and gaining valuable insights into code execution. This hands-on experience has played a crucial role in enhancing the reliability and robustness of my solutions, particularly in the context of backtracking and grid generation.\\
+\newline\noindent
+Throughout this project, I have prioritized not only functionality but also code clarity and maintainability. Extensive comments, modular design, and adherence to best coding practices contribute to the comprehensibility of the codebase. By striking a balance between performance and accessibility, I believe this Takuzu solver and generator demonstrate my commitment to delivering a high-quality software solution. \\
+\newline\noindent
+As I reflect on the journey of developing this Takuzu, I recognize the significance of tackling algorithmic challenges, optimizing performance, and refining code structure. The skills acquired and lessons learned during this project will undoubtedly influence my future endeavors in software development. I am proud of the outcomes achieved and the knowledge gained, and I look forward to further refining and expanding this project in the future.
+
+\newpage
+\section{Examples of Various Possible Uses}
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/example_modeAll.png}
+    \caption{Illustration of a user using the mode All (-a) on a grid with several solutions.}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/example_errorParsing.png}
+    \caption{Illustration of a user attempting to interpret an incorrect grid, with the specific error reasons being displayed each time.}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/outputfile_example.png}
+    \caption{Illustration of a user directing the output of the solved grid into a file.}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=250pt]{title/grid12sol.png}
+    \caption{Illustration of a 16x16 grid with 12 viable solutions, all successfully resolved instantly.}
+\end{figure}
+
+\newpage
+\end{document}

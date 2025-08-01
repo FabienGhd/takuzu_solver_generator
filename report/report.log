@@ -1,0 +1,785 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2023.10.12)  9 DEC 2023 17:46
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**report
+(./report.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-01-16>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@section=\count186
+\c@subsection=\count187
+\c@subsubsection=\count188
+\c@paragraph=\count189
+\c@subparagraph=\count190
+\c@figure=\count191
+\c@table=\count192
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+)
+
+! LaTeX Error: File `biblatex.sty' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: sty)
+
+Enter file name: report.log
+(./report.log) (/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks16
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+\Gm@cnth=\count193
+\Gm@cntv=\count194
+\c@Gm@tempcnt=\count195
+\Gm@bindingoffset=\dimen141
+\Gm@wd@mp=\dimen142
+\Gm@odd@mp=\dimen143
+\Gm@even@mp=\dimen144
+\Gm@layoutwidth=\dimen145
+\Gm@layoutheight=\dimen146
+\Gm@layouthoffset=\dimen147
+\Gm@layoutvoffset=\dimen148
+\Gm@dimlist=\toks17
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2022/06/12 v2.14 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/enumerate.sty
+Package: enumerate 2015/07/23 v3.00 enumerate extensions (DPC)
+\@enLab=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip50
+\enit@outerparindent=\dimen149
+\enit@toks=\toks19
+\enit@inbox=\box51
+\enit@count@id=\count196
+\enitdp@description=\count197
+)
+(/usr/share/texlive/texmf-dist/tex/latex/optidef/optidef.sty
+Package: optidef 2019/04/23 - version=3.1, Package for defining optimization pr
+oblems
+
+(/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+)
+\@envbody=\toks20
+)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2022/06/29 v1.29 mathematical typesetting tools
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2017/05/25 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count198
+\calc@Bcount=\count199
+\calc@Adimen=\dimen150
+\calc@Bdimen=\dimen151
+\calc@Askip=\skip51
+\calc@Bskip=\skip52
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count266
+\calc@Cskip=\skip53
+)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2022/04/08 v2.17n AMS math features
+\@mathmargin=\skip54
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen152
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen153
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count267
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count268
+\leftroot@=\count269
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count270
+\DOTSCASE@=\count271
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box52
+\strutbox@=\box53
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen154
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count272
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count273
+\dotsspace@=\muskip16
+\c@parentequation=\count274
+\dspbrk@lvl=\count275
+\tag@help=\toks22
+\row@=\count276
+\column@=\count277
+\maxfields@=\count278
+\andhelp@=\toks23
+\eqnshift@=\dimen155
+\alignsep@=\dimen156
+\tagshift@=\dimen157
+\tagwidth@=\dimen158
+\totwidth@=\dimen159
+\lineht@=\dimen160
+\@envbody=\toks24
+\multlinegap=\skip55
+\multlinetaggap=\skip56
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+\g_MT_multlinerow_int=\count279
+\l_MT_multwidth_dim=\dimen161
+\origjot=\skip57
+\l_MT_shortvdotswithinadjustabove_dim=\dimen162
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen163
+\l_MT_above_intertext_sep=\dimen164
+\l_MT_below_intertext_sep=\dimen165
+\l_MT_above_shortintertext_sep=\dimen166
+\l_MT_below_shortintertext_sep=\dimen167
+\xmathstrut@box=\box54
+\xmathstrut@dim=\dimen168
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xifthen/xifthen.sty
+Package: xifthen 2015/11/05 v1.4.0 Extended ifthen features
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/ifmtarg/ifmtarg.sty
+Package: ifmtarg 2018/04/16 v1.2b check for an empty argument
+))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count280
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2023-01-16 L3 programming layer (loader) 
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count281
+\l__pdf_internal_box=\box55
+))
+Package: xparse 2023-01-16 L3 Experimental document command parser
+)
+\widthInit=\skip58
+)
+(/usr/share/texlive/texmf-dist/tex/generic/ulem/ulem.sty
+\UL@box=\box56
+\UL@hyphenbox=\box57
+\UL@skip=\skip59
+\UL@hook=\toks26
+\UL@height=\dimen169
+\UL@pe=\count282
+\UL@pixel=\dimen170
+\ULC@box=\box58
+Package: ulem 2019/11/18
+\ULdepth=\dimen171
+)
+(/usr/share/texlive/texmf-dist/tex/latex/datetime/datetime.sty
+Package: datetime 2015/03/20 v2.60 Date Time Package
+
+(/usr/share/texlive/texmf-dist/tex/latex/fmtcount/fmtcount.sty
+Package: fmtcount 2020/01/30 v3.07
+
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks27
+\XKV@tempa@toks=\toks28
+)
+\XKV@depth=\count283
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/fmtcount/fcprefix.sty
+Package: fcprefix 2012/09/28
+
+(/usr/share/texlive/texmf-dist/tex/latex/fmtcount/fcnumparser.sty
+Package: fcnumparser 2017/06/15
+\fc@digit@counter=\count284
+))
+\c@padzeroesN=\count285
+\fc@tmpcatcode=\count286
+\@DT@modctr=\count287
+\@ordinalctr=\count288
+\@orgargctr=\count289
+\@strctr=\count290
+\@tmpstrctr=\count291
+\@DT@loopN=\count292
+\@DT@X=\count293
+)
+(/usr/share/texlive/texmf-dist/tex/latex/datetime/datetime-defaults.sty
+Package: datetime-defaults 2013/09/10
+)
+\@day=\count294
+\@month=\count295
+\@year=\count296
+\c@HOUR=\count297
+\c@HOURXII=\count298
+\c@MINUTE=\count299
+\c@TOHOUR=\count300
+\c@TOMINUTE=\count301
+\c@SECOND=\count302
+\currenthour=\count303
+\currentminute=\count304
+\currentsecond=\count305
+Package datetime Info: No datetime.cfg file found, using default settings on in
+put line 308.
+\@dtctr=\count306
+\dayofyear=\count307
+\dayofweek=\count308
+LaTeX Info: Redefining \today on input line 736.
+\dt@a=\toks29
+\dt@b=\toks30
+)
+No file report.aux.
+\openout1 = `report.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(56.9055pt, 483.69684pt, 56.90553pt)
+* v-part:(T,H,B)=(56.9055pt, 711.3189pt, 76.82245pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=483.69684pt
+* \textheight=711.3189pt
+* \oddsidemargin=-15.36449pt
+* \evensidemargin=-15.36446pt
+* \topmargin=-52.36449pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=111.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count309
+\scratchdimen=\dimen172
+\scratchbox=\box59
+\nofMPsegments=\count310
+\nofMParguments=\count311
+\everyMPshowfont=\toks31
+\MPscratchCnt=\count312
+\MPscratchDim=\dimen173
+\MPnumerator=\count313
+\makeMPintoPDFobject=\count314
+\everyMPtoPDFconversion=\toks32
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+)
+\Gin@req@height=\dimen174
+\Gin@req@width=\dimen175
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fmtcount/fc-english.def
+File: fc-english.def 2016/01/12
+)
+(./title/title.tex
+<title/universite-rennes-logo.png, id=1, 275.52937pt x 275.52937pt>
+File: title/universite-rennes-logo.png Graphic file (type png)
+<use title/universite-rennes-logo.png>
+Package pdftex.def Info: title/universite-rennes-logo.png  used on input line 9
+.
+(pdftex.def)             Requested size: 227.62204pt x 227.62984pt.
+ [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./title/universite-rennes-
+logo.png>])
+No file report.toc.
+\tf@toc=\write3
+\openout3 = `report.toc'.
+
+[2]
+<title/takuzu-solved-explained.png, id=18, 397.485pt x 174.6525pt>
+File: title/takuzu-solved-explained.png Graphic file (type png)
+<use title/takuzu-solved-explained.png>
+Package pdftex.def Info: title/takuzu-solved-explained.png  used on input line 
+42.
+(pdftex.def)             Requested size: 250.0pt x 109.85043pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 37--49
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--65
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--65
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--65
+
+ []
+
+[3 <./title/takuzu-solved-explained.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 66--81
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 66--81
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 66--81
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 66--81
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 66--81
+
+ []
+
+<title/help_user.png, id=23, 348.1005pt x 198.7425pt>
+File: title/help_user.png Graphic file (type png)
+<use title/help_user.png>
+Package pdftex.def Info: title/help_user.png  used on input line 91.
+(pdftex.def)             Requested size: 350.0pt x 199.82765pt.
+[4 <./title/help_user.png>]
+<title/user_grid8.png, id=29, 313.17pt x 207.174pt>
+File: title/user_grid8.png Graphic file (type png)
+<use title/user_grid8.png>
+Package pdftex.def Info: title/user_grid8.png  used on input line 109.
+(pdftex.def)             Requested size: 250.0pt x 165.3885pt.
+
+! Undefined control sequence.
+l.118 \url
+          {https://gist.github.com/RabaDabaDoba/145049536f815903c79944599c6f...
+
+? 
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--119
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--146
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--146
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--146
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--146
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--146
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--146
+
+ []
+
+[5 <./title/user_grid8.png>]
+<title/grid_parser.png, id=34, 98.16675pt x 54.2025pt>
+File: title/grid_parser.png Graphic file (type png)
+<use title/grid_parser.png>
+Package pdftex.def Info: title/grid_parser.png  used on input line 149.
+(pdftex.def)             Requested size: 150.0pt x 82.83029pt.
+<title/grid_success_parsed.png, id=35, 313.77225pt x 171.039pt>
+File: title/grid_success_parsed.png Graphic file (type png)
+<use title/grid_success_parsed.png>
+Package pdftex.def Info: title/grid_success_parsed.png  used on input line 156.
+
+(pdftex.def)             Requested size: 250.0pt x 136.27809pt.
+ [6 <./title/grid_parser.png> <./title/grid_success_parsed.png>]
+<title/grid_inconsistent.png, id=41, 314.97675pt x 268.6035pt>
+File: title/grid_inconsistent.png Graphic file (type png)
+<use title/grid_inconsistent.png>
+Package pdftex.def Info: title/grid_inconsistent.png  used on input line 171.
+(pdftex.def)             Requested size: 250.0pt x 213.19449pt.
+<title/grid4consistent.png, id=42, 316.18124pt x 265.59225pt>
+File: title/grid4consistent.png Graphic file (type png)
+<use title/grid4consistent.png>
+Package pdftex.def Info: title/grid4consistent.png  used on input line 178.
+(pdftex.def)             Requested size: 250.0pt x 210.00198pt.
+ [7 <./title/grid_inconsistent.png> <./title/grid4consistent.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--210
+
+ []
+
+<title/heuristics_solved.png, id=49, 310.761pt x 263.18324pt>
+File: title/heuristics_solved.png Graphic file (type png)
+<use title/heuristics_solved.png>
+Package pdftex.def Info: title/heuristics_solved.png  used on input line 213.
+(pdftex.def)             Requested size: 250.0pt x 211.73155pt.
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 219--238
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 219--238
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 219--238
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 219--238
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 219--238
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 219--238
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 219--238
+
+ []
+
+[9 <./title/heuristics_solved.png>]
+<title/backtracking_example.png, id=58, 310.761pt x 340.8735pt>
+File: title/backtracking_example.png Graphic file (type png)
+<use title/backtracking_example.png>
+Package pdftex.def Info: title/backtracking_example.png  used on input line 241
+.
+(pdftex.def)             Requested size: 250.0pt x 274.23354pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 247--272
+
+ []
+
+[10 <./title/backtracking_example.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 274--275
+
+ []
+
+<title/comments_example.png, id=63, 458.9145pt x 160.1985pt>
+File: title/comments_example.png Graphic file (type png)
+<use title/comments_example.png>
+Package pdftex.def Info: title/comments_example.png  used on input line 278.
+(pdftex.def)             Requested size: 250.0pt x 87.271pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 283--288
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 283--288
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 283--288
+
+ []
+
+<title/architecture.png, id=64, 164.41425pt x 258.36525pt>
+File: title/architecture.png Graphic file (type png)
+<use title/architecture.png>
+Package pdftex.def Info: title/architecture.png  used on input line 291.
+(pdftex.def)             Requested size: 150.0pt x 235.7238pt.
+[11 <./title/comments_example.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 296--301
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--314
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--314
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--314
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--314
+
+ []
+
+<title/testing_process.png, id=69, 505.89pt x 96.96225pt>
+File: title/testing_process.png Graphic file (type png)
+<use title/testing_process.png>
+Package pdftex.def Info: title/testing_process.png  used on input line 317.
+(pdftex.def)             Requested size: 300.0pt x 57.50017pt.
+[12 <./title/architecture.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 324--333
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 324--333
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 324--333
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 324--333
+
+ []
+
+[13 <./title/testing_process.png>]
+<title/example_modeAll.png, id=79, 316.18124pt x 436.63126pt>
+File: title/example_modeAll.png Graphic file (type png)
+<use title/example_modeAll.png>
+Package pdftex.def Info: title/example_modeAll.png  used on input line 338.
+(pdftex.def)             Requested size: 250.0pt x 345.24138pt.
+<title/example_errorParsing.png, id=80, 314.97675pt x 104.18925pt>
+File: title/example_errorParsing.png Graphic file (type png)
+<use title/example_errorParsing.png>
+Package pdftex.def Info: title/example_errorParsing.png  used on input line 344
+.
+(pdftex.def)             Requested size: 250.0pt x 82.6965pt.
+<title/outputfile_example.png, id=81, 310.761pt x 323.40825pt>
+File: title/outputfile_example.png Graphic file (type png)
+<use title/outputfile_example.png>
+Package pdftex.def Info: title/outputfile_example.png  used on input line 350.
+(pdftex.def)             Requested size: 250.0pt x 260.1827pt.
+<title/grid12sol.png, id=82, 311.9655pt x 419.76825pt>
+File: title/grid12sol.png Graphic file (type png)
+<use title/grid12sol.png>
+Package pdftex.def Info: title/grid12sol.png  used on input line 356.
+(pdftex.def)             Requested size: 250.0pt x 336.3979pt.
+ [14 <./title/example_modeAll.png> <./title/example_errorParsing.png>] [15 <./t
+itle/outputfile_example.png> <./title/grid12sol.png>] (./report.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 6057 strings out of 478051
+ 99178 string characters out of 5840942
+ 1861330 words of memory out of 5000000
+ 26081 multiletter control sequences out of 15000+600000
+ 520137 words of font info for 60 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 85i,7n,90p,1015b,291s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/fabien/.texlive2022/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1000.60
+0pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmtt10.pfb>
+Output written on report.pdf (15 pages, 437767 bytes).
+PDF statistics:
+ 132 PDF objects out of 1000 (max. 8388607)
+ 64 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 86 words of extra memory for PDF output out of 10000 (max. 10000000)
+
